@@ -130,18 +130,32 @@ h1 {
   background: #f9fbfd;
   border-color: #d8e1eb;
 }
+.task-item.completed {
+  background: #f7faf9;
+}
 .task-checkbox {
   width: 18px;
   height: 18px;
   flex: 0 0 18px;
   margin: 0;
   accent-color: #3182ce;
-  cursor: default;
+  cursor: pointer;
+}
+.task-checkbox:checked {
+  accent-color: #27845b;
+}
+.task-checkbox:focus-visible {
+  outline: 2px solid #3182ce;
+  outline-offset: 3px;
 }
 .task-text {
   color: #334155;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+.task-item.completed .task-text {
+  color: #7b8794;
+  text-decoration: line-through;
 }
 .empty-state {
   color: #a0aec0;

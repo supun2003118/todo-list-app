@@ -17,8 +17,9 @@ function renderTasks() {
 		taskCheckbox.type = "checkbox";
 		taskCheckbox.className = "task-checkbox";
 		taskCheckbox.checked = task.completed;
-		taskCheckbox.disabled = true;
+		taskCheckbox.dataset.taskId = task.id;
 		taskCheckbox.setAttribute("aria-label", `Completion status for ${task.text}`);
+		taskItem.classList.toggle("completed", task.completed);
 
 		const taskText = document.createElement("span");
 		taskText.className = "task-text";
@@ -32,6 +33,22 @@ function renderTasks() {
 }
 
 renderTasks();
+
+taskList.addEventListener("change", (event) => {
+	if (!event.target.matches(".task-checkbox")) {
+		return;
+	}
+
+	const taskId = Number(event.target.dataset.taskId);
+	const task = tasks.find((item) => item.id === taskId);
+
+	if (!task) {
+		return;
+	}
+
+	task.completed = event.target.checked;
+	renderTasks();
+});
 
 taskForm.addEventListener("submit", (event) => {
 	event.preventDefault();
