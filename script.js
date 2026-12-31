@@ -3,7 +3,7 @@ const taskInput = document.querySelector(".task-input");
 const taskList = document.querySelector(".task-list");
 const emptyState = document.querySelector(".empty-state");
 
-const tasks = [];
+let tasks = [];
 let nextTaskId = 1;
 let editingTaskId = null;
 
@@ -45,7 +45,8 @@ function renderTasks() {
 			taskActions.className = "task-actions";
 			taskActions.append(
 				createTaskButton("task-action-btn task-save-btn", "Save", task.id),
-				createTaskButton("task-action-btn task-cancel-btn", "Cancel", task.id)
+				createTaskButton("task-action-btn task-cancel-btn", "Cancel", task.id),
+				createTaskButton("task-action-btn task-delete-btn", "Delete", task.id)
 			);
 
 			taskItem.append(editInput, taskActions);
@@ -54,16 +55,40 @@ function renderTasks() {
 			taskText.className = "task-text";
 			taskText.textContent = task.text;
 
-			taskItem.append(
-				taskText,
-				createTaskButton("task-action-btn task-edit-btn", "Edit", task.id)
+			const taskActions = document.createElement("div");
+			taskActions.className = "task-actions";
+			taskActions.append(
+				createTaskButton("task-action-btn task-edit-btn", "Edit", task.id),
+				createTaskButton("task-action-btn task-delete-btn", "Delete", task.id)
 			);
+
+			taskItem.append(taskText, taskActions);
 		}
 
 		taskList.appendChild(taskItem);
 	});
 
 	emptyState.hidden = tasks.length > 0;
+}
+
+function deleteTask(taskId) {
+	const task = tasks.find((item) => item.id === taskId);
+	if (!task) {
+		return;
+	}
+
+	const shouldDelete = window.confirm(`Delete "${task.text}"?`);
+	if (!shouldDelete) {
+		return;
+	}
+
+	tasks = tasks.filter((item) => item.id !== taskId);
+
+	if (editingTaskId === taskId) {
+		editingTaskId = null;
+	}
+
+	renderTasks();
 }
 
 renderTasks();
@@ -75,6 +100,11 @@ taskList.addEventListener("click", (event) => {
 	}
 
 	const taskId = Number(button.dataset.taskId);
+	if (button.matches(".task-delete-btn")) {
+		deleteTask(taskId);
+		return;
+	}
+
 	const task = tasks.find((item) => item.id === taskId);
 	if (!task) {
 		return;

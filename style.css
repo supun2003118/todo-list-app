@@ -199,6 +199,14 @@ h1 {
   border-color: #2563eb;
   background: #2563eb;
 }
+.task-delete-btn {
+  border-color: #efcfcc;
+  color: #a63b32;
+}
+.task-delete-btn:hover {
+  border-color: #e5aaa4;
+  background: #fff5f4;
+}
 .task-action-btn:focus-visible {
   outline: 2px solid #3182ce;
   outline-offset: 2px;
@@ -240,5 +248,16 @@ footer small {
   .add-task-btn {
     font-size: 0.98rem;
     padding: 0.65rem 0.9rem;
+  }
+  .task-item {
+    gap: 0.5rem;
+    padding: 0.65rem;
+  }
+  .task-actions {
+    gap: 0.3rem;
+  }
+  .task-action-btn {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
   }
 }
