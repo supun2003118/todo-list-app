@@ -2,10 +2,13 @@ const taskForm = document.querySelector(".task-input-form");
 const taskInput = document.querySelector(".task-input");
 const taskList = document.querySelector(".task-list");
 const emptyState = document.querySelector(".empty-state");
+const filterBar = document.querySelector(".filters");
+const filterButtons = document.querySelectorAll(".filter-btn");
 
 let tasks = [];
 let nextTaskId = 1;
 let editingTaskId = null;
+let currentFilter = "all";
 
 function createTaskButton(className, label, taskId) {
 	const button = document.createElement("button");
@@ -18,8 +21,13 @@ function createTaskButton(className, label, taskId) {
 
 function renderTasks() {
 	taskList.replaceChildren();
+	const visibleTasks = tasks.filter((task) => {
+		return currentFilter === "all" ||
+			(currentFilter === "pending" && !task.completed) ||
+			(currentFilter === "completed" && task.completed);
+	});
 
-	tasks.forEach((task) => {
+	visibleTasks.forEach((task) => {
 		const taskItem = document.createElement("li");
 		taskItem.className = "task-item";
 
@@ -68,7 +76,22 @@ function renderTasks() {
 		taskList.appendChild(taskItem);
 	});
 
-	emptyState.hidden = tasks.length > 0;
+	emptyState.hidden = visibleTasks.length > 0;
+	if (visibleTasks.length === 0) {
+		if (tasks.length === 0) {
+			emptyState.textContent = "No tasks yet. Add your first task above!";
+		} else if (currentFilter === "pending") {
+			emptyState.textContent = "No pending tasks.";
+		} else if (currentFilter === "completed") {
+			emptyState.textContent = "No completed tasks yet.";
+		}
+	}
+
+	filterButtons.forEach((button) => {
+		const isActive = button.textContent.trim().toLowerCase() === currentFilter;
+		button.classList.toggle("active", isActive);
+		button.setAttribute("aria-pressed", String(isActive));
+	});
 }
 
 function deleteTask(taskId) {
@@ -92,6 +115,16 @@ function deleteTask(taskId) {
 }
 
 renderTasks();
+
+filterBar.addEventListener("click", (event) => {
+	const filterButton = event.target.closest(".filter-btn");
+	if (!filterButton || !filterBar.contains(filterButton)) {
+		return;
+	}
+
+	currentFilter = filterButton.textContent.trim().toLowerCase();
+	renderTasks();
+});
 
 taskList.addEventListener("click", (event) => {
 	const button = event.target.closest("button");
