@@ -1,21 +1,156 @@
-/* Basic reset and styling for a clean look */
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
 body {
-  font-family: Arial, sans-serif;
-  background: #f9f9f9;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f7f8fa;
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+  color: #222;
 }
 
-main {
-  max-width: 400px;
-  margin: 40px auto;
+.app-container {
+  max-width: 420px;
+  margin: 48px auto 0 auto;
   background: #fff;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
 h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+  color: #2d3748;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.task-input-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.task-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+  background: #f9fafb;
+}
+.task-input:focus {
+  border-color: #3182ce;
+}
+
+.add-task-btn {
+  padding: 0.75rem 1.25rem;
+  background: #3182ce;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-task-btn:hover,
+.add-task-btn:focus {
+  background: #2563eb;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.filter-btn {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1.1rem;
+  font-size: 1rem;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.filter-btn.active,
+.filter-btn:focus {
+  background: #3182ce;
+  color: #fff;
+}
+.filter-btn:hover:not(.active) {
+  background: #e0e7ef;
+}
+
+.task-list-section {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+.empty-state {
+  color: #a0aec0;
+  font-size: 1.1rem;
+  margin-top: 2.5rem;
   text-align: center;
-  color: #333;
+}
+
+footer {
+  margin-top: auto;
+  text-align: center;
+  padding-top: 1.5rem;
+}
+footer small {
+  color: #b0b7c3;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .app-container {
+    max-width: 98vw;
+    padding: 1.2rem 0.5rem 1rem 0.5rem;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  .task-input {
+    font-size: 0.98rem;
+    padding: 0.65rem 0.7rem;
+  }
+  .add-task-btn {
+    font-size: 0.98rem;
+    padding: 0.65rem 0.9rem;
+  }
 }

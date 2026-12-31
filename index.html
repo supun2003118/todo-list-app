@@ -8,9 +8,29 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>My To-Do List</h1>
-    <!-- Task functionality will be added here in the future -->
-  </main>
+  <div class="app-container">
+    <header>
+      <h1>My Tasks</h1>
+      <p class="subtitle">Organize your day, one task at a time.</p>
+    </header>
+    <main>
+      <form class="task-input-form" autocomplete="off">
+        <input type="text" class="task-input" placeholder="What needs to be done?" aria-label="Task input" />
+        <button type="submit" class="add-task-btn">Add Task</button>
+      </form>
+      <nav class="filters" aria-label="Task filters">
+        <button type="button" class="filter-btn active">All</button>
+        <button type="button" class="filter-btn">Pending</button>
+        <button type="button" class="filter-btn">Completed</button>
+      </nav>
+      <section class="task-list-section">
+        <ul class="task-list"></ul>
+        <div class="empty-state">No tasks yet. Add your first task above!</div>
+      </section>
+    </main>
+    <footer>
+      <small>Stay organized. Stay productive.</small>
+    </footer>
+  </div>
 </body>
 </html>
