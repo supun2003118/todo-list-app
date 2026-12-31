@@ -115,6 +115,34 @@ h1 {
   margin: 0;
   width: 100%;
 }
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #e8edf3;
+  border-radius: 6px;
+  background: #fff;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.task-item:hover {
+  background: #f9fbfd;
+  border-color: #d8e1eb;
+}
+.task-checkbox {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+  accent-color: #3182ce;
+  cursor: default;
+}
+.task-text {
+  color: #334155;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 .empty-state {
   color: #a0aec0;
   font-size: 1.1rem;
