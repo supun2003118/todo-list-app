@@ -5,6 +5,16 @@ const emptyState = document.querySelector(".empty-state");
 
 const tasks = [];
 let nextTaskId = 1;
+let editingTaskId = null;
+
+function createTaskButton(className, label, taskId) {
+	const button = document.createElement("button");
+	button.type = "button";
+	button.className = className;
+	button.textContent = label;
+	button.dataset.taskId = taskId;
+	return button;
+}
 
 function renderTasks() {
 	taskList.replaceChildren();
@@ -21,11 +31,35 @@ function renderTasks() {
 		taskCheckbox.setAttribute("aria-label", `Completion status for ${task.text}`);
 		taskItem.classList.toggle("completed", task.completed);
 
-		const taskText = document.createElement("span");
-		taskText.className = "task-text";
-		taskText.textContent = task.text;
+		taskItem.appendChild(taskCheckbox);
 
-		taskItem.append(taskCheckbox, taskText);
+		if (editingTaskId === task.id) {
+			const editInput = document.createElement("input");
+			editInput.type = "text";
+			editInput.className = "task-edit-input";
+			editInput.value = task.text;
+			editInput.dataset.taskId = task.id;
+			editInput.setAttribute("aria-label", `Edit task: ${task.text}`);
+
+			const taskActions = document.createElement("div");
+			taskActions.className = "task-actions";
+			taskActions.append(
+				createTaskButton("task-action-btn task-save-btn", "Save", task.id),
+				createTaskButton("task-action-btn task-cancel-btn", "Cancel", task.id)
+			);
+
+			taskItem.append(editInput, taskActions);
+		} else {
+			const taskText = document.createElement("span");
+			taskText.className = "task-text";
+			taskText.textContent = task.text;
+
+			taskItem.append(
+				taskText,
+				createTaskButton("task-action-btn task-edit-btn", "Edit", task.id)
+			);
+		}
+
 		taskList.appendChild(taskItem);
 	});
 
@@ -33,6 +67,55 @@ function renderTasks() {
 }
 
 renderTasks();
+
+taskList.addEventListener("click", (event) => {
+	const button = event.target.closest("button");
+	if (!button || !taskList.contains(button)) {
+		return;
+	}
+
+	const taskId = Number(button.dataset.taskId);
+	const task = tasks.find((item) => item.id === taskId);
+	if (!task) {
+		return;
+	}
+
+	if (button.matches(".task-edit-btn")) {
+		editingTaskId = taskId;
+		renderTasks();
+		const editInput = taskList.querySelector(".task-edit-input");
+		editInput.focus();
+		editInput.select();
+		return;
+	}
+
+	if (button.matches(".task-cancel-btn")) {
+		editingTaskId = null;
+		renderTasks();
+		return;
+	}
+
+	if (button.matches(".task-save-btn")) {
+		const editInput = taskList.querySelector(".task-edit-input");
+		const updatedText = editInput.value.trim();
+
+		if (updatedText === "") {
+			editInput.setCustomValidity("Task names cannot be empty.");
+			editInput.reportValidity();
+			return;
+		}
+
+		task.text = updatedText;
+		editingTaskId = null;
+		renderTasks();
+	}
+});
+
+taskList.addEventListener("input", (event) => {
+	if (event.target.matches(".task-edit-input")) {
+		event.target.setCustomValidity("");
+	}
+});
 
 taskList.addEventListener("change", (event) => {
 	if (!event.target.matches(".task-checkbox")) {

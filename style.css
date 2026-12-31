@@ -157,6 +157,52 @@ h1 {
   color: #7b8794;
   text-decoration: line-through;
 }
+.task-edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #3182ce;
+  border-radius: 5px;
+  color: #334155;
+  font: inherit;
+  outline: none;
+}
+.task-edit-input:focus {
+  box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.15);
+}
+.task-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.4rem;
+}
+.task-action-btn {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #dce5ef;
+  border-radius: 5px;
+  background: #fff;
+  color: #475569;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.task-action-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+.task-save-btn {
+  border-color: #3182ce;
+  background: #3182ce;
+  color: #fff;
+}
+.task-save-btn:hover {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+.task-action-btn:focus-visible {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+}
 .empty-state {
   color: #a0aec0;
   font-size: 1.1rem;
