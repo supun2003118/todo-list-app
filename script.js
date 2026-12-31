@@ -5,8 +5,43 @@ const emptyState = document.querySelector(".empty-state");
 const filterBar = document.querySelector(".filters");
 const filterButtons = document.querySelectorAll(".filter-btn");
 
-let tasks = [];
-let nextTaskId = 1;
+const STORAGE_KEY = "todoTasks";
+
+function saveTasks() {
+	try {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+	} catch (error) {
+		console.warn("Tasks could not be saved to Local Storage.", error);
+	}
+}
+
+function loadTasks() {
+	try {
+		const savedTasks = localStorage.getItem(STORAGE_KEY);
+		if (savedTasks === null) {
+			return [];
+		}
+
+		const parsedTasks = JSON.parse(savedTasks);
+		if (!Array.isArray(parsedTasks)) {
+			return [];
+		}
+
+		return parsedTasks.filter((task) =>
+			task &&
+			Number.isSafeInteger(task.id) &&
+			task.id > 0 &&
+			typeof task.text === "string" &&
+			typeof task.completed === "boolean"
+		);
+	} catch (error) {
+		console.warn("Saved tasks could not be loaded.", error);
+		return [];
+	}
+}
+
+let tasks = loadTasks();
+let nextTaskId = tasks.reduce((nextId, task) => Math.max(nextId, task.id + 1), 1);
 let editingTaskId = null;
 let currentFilter = "all";
 
@@ -106,6 +141,7 @@ function deleteTask(taskId) {
 	}
 
 	tasks = tasks.filter((item) => item.id !== taskId);
+	saveTasks();
 
 	if (editingTaskId === taskId) {
 		editingTaskId = null;
@@ -169,6 +205,7 @@ taskList.addEventListener("click", (event) => {
 		}
 
 		task.text = updatedText;
+		saveTasks();
 		editingTaskId = null;
 		renderTasks();
 	}
@@ -193,6 +230,7 @@ taskList.addEventListener("change", (event) => {
 	}
 
 	task.completed = event.target.checked;
+	saveTasks();
 	renderTasks();
 });
 
@@ -217,6 +255,7 @@ taskForm.addEventListener("submit", (event) => {
 
 	nextTaskId += 1;
 	tasks.push(task);
+	saveTasks();
 	renderTasks();
 
 	taskInput.value = "";
